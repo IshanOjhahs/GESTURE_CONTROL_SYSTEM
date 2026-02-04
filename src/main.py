@@ -1,6 +1,11 @@
 import cv2
 import time
 import pyautogui
+import time
+
+prev_fps_time = time.time()
+fps = 0
+
 
 from src.hand_tracker import HandTracker
 from src.gesture_mapper import (
@@ -110,8 +115,23 @@ while True:
 
     if click_cooldown > 0:
         click_cooldown -= 1
+        
+    current_time = time.time()
+    fps = int(1 / (current_time - prev_fps_time))
+    prev_fps_time = current_time
+
+    cv2.putText(
+    frame,
+    f"FPS: {fps}",
+    (20, 80),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.8,
+    (255, 0, 0),
+    2
+)
 
     cv2.imshow("Gesture Control System", frame)
+    
 
     if cv2.waitKey(1) & 0xFF == 27:  # ESC
         break
